@@ -5,6 +5,7 @@ The database-interaction repo is all about server-side services; it doesn't use 
 Consider an object of interest (like a "learning object") in two different abstract ways:
 1) The theoretical "business rule", independent of how we use it. Model this as an "entity".
 2) The key:value structure stored in a database. Model this with a "schema".
+
 The client is responsible for modeling (1) as an entity. The services in this repo convert that entity to a "schema" object, then store it as (2).
 
 - The `db.gluer` module provides the functions to convert between entities and schema objects.
@@ -22,7 +23,11 @@ For example, `mongo.driver` implements most data integrity constraints by wrappi
 ## Auto-deployment
 
 CircleCI performs two deployment steps for each service (`lo-suggestion.service` and `db-interactor.service`) when the database-interaction repository is updated:
+
 1) publish re-built Docker images to DockerHub's cyber4all organization
+
 We are using DockerHub, rather than an AWS Docker repo, because it's the repo Docker uses by default (no configuration required) and it's what the Docker tutorial recommends. We are using Docker rather than Elastic Beanstalk because Kyle couldn't figure out how to use the latter for services.
+
 2) deploy the new images via ssh to AWS instances
+
 CircleCI creates an authentication file `database-interaction.pem` using the CircleCI environment variable `PEM_CONTENTS`, which is filled from the contents of the AWS-provided `.pem` file associated with the AWS instances. We are using ssh rather than the API to hook into AWS Container Services because the latter seems excessively difficult to navigate.
