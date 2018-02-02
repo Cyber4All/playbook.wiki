@@ -11,7 +11,9 @@ Each module category fits a core need.
 
 A class, titled _MongoDriver_, would implement an interface, _DataStore_, and contain all code for connecting to MongoDB:  
 ```ts
-export public class MongoDriver implements DataStore { /* a whole bunch of MongoDB logic... */ }
+export public class MongoDriver implements DataStore {
+   /* a whole bunch of MongoDB logic... */
+}
 ```
 ### Interactors
 - These modules contain all business logic, and no implementation logic
