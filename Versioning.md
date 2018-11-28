@@ -20,3 +20,8 @@ Where,
 |`PATCH` | corresponds to the patch version of the pre-release type and inherits standards from [semver's patch spec](https://semver.org/#spec-item-6)|
 
 Thus, an example pre-release for version `2.0.0` could be `2.0.0-alpha.0.0`. Upon a patch being applied, the version would increment to `2.0.0-alpha.0.1`. Moving on, when a backwards-compatible feature is added to the alpha (a minor update) the version would be incremented to `2.0.0-alpha.1.0`. Following this pattern, alpha can move to beta or a release candidate (rc). Bumping the type will reset minor and patch version numbers to 0.
+
+## Push New Version
+To update the application to a newer version, run the [npm version](https://docs.npmjs.com/cli/version) command in the following format:
+
+`npm version <version number>`
