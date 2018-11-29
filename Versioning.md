@@ -22,6 +22,6 @@ Where,
 Thus, an example pre-release for version `2.0.0` could be `2.0.0-alpha.0.0`. Upon a patch being applied, the version would increment to `2.0.0-alpha.0.1`. Moving on, when a backwards-compatible feature is added to the alpha (a minor update) the version would be incremented to `2.0.0-alpha.1.0`. Following this pattern, alpha can move to beta or a release candidate (rc). Bumping the type will reset minor and patch version numbers to 0.
 
 ## Push New Version
-To update the application to a newer version, run the [npm version](https://docs.npmjs.com/cli/version) command in the following format:
+To update the application to a newer version, run the [npm version](https://docs.npmjs.com/cli/version) command in the following format: `npm version <version number>`. This command will update the `package.json` and `package-lock.json` files. It will also create a new git tag and version commit. 
 
-`npm version <version number>`
+Once the `npm version` command has completed, simply use the `git push` command to push the changes to remote.
